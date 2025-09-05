@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Bus Tracking</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Table Styling */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 2rem;
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    th, td {
+      padding: 12px 15px;
+      text-align: center;
+    }
+
+    th {
+      background: #0077cc;
+      color: #fff;
+    }
+
+    tr:nth-child(even) {
+      background: #f2f2f2;
+    }
+
+    tr:hover {
+      background: #e0f0ff;
+    }
+
+    /* Form Styling */
+    form {
+      margin-top: 2rem;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    form input {
+      padding: 10px;
+      margin: 5px 10px 5px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    form button {
+      padding: 10px 20px;
+      background: #0077cc;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    form button:hover {
+      background: #005fa3;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="tracking.html">Bus Tracking</a>
+    <a href="booking.html">Ticket Booking</a>
+    <a href="sms.html">SMS Solution</a>
+    <a href="dashboard.html">Dashboard</a>
+  </nav>
+
+  <div class="container">
+    <h1>Live Bus Tracking</h1>
+
+    <!-- Form to add buses -->
+    <form id="busForm">
+      <input type="text" id="busNumber" placeholder="Bus Number" required>
+      <input type="text" id="routeName" placeholder="Route Name" required>
+      <input type="text" id="fromLocation" placeholder="From" required>
+      <input type="text" id="toLocation" placeholder="To" required>
+      <input type="text" id="eta" placeholder="ETA (e.g., 5 mins)" required>
+      <button type="submit">Add Bus</button>
+    </form>
+
+    <!-- Bus Table -->
+    <table id="busTable">
+      <thead>
+        <tr>
+          <th>Bus Number</th>
+          <th>Route</th>
+          <th>From</th>
+          <th>To</th>
+          <th>ETA</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Rows added dynamically -->
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    const busForm = document.getElementById('busForm');
+    const busTableBody = document.querySelector('#busTable tbody');
+
+    // Function to add a bus to the table
+    function addBus(bus) {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${bus.number}</td>
+        <td>${bus.route}</td>
+        <td>${bus.from}</td>
+        <td>${bus.to}</td>
+        <td>${bus.eta}</td>
+      `;
+      busTableBody.appendChild(tr);
+    }
+
+    // Handle form submit
+    busForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const bus = {
+        number: document.getElementById('busNumber').value,
+        route: document.getElementById('routeName').value,
+        from: document.getElementById('fromLocation').value,
+        to: document.getElementById('toLocation').value,
+        eta: document.getElementById('eta').value
+      };
+      addBus(bus);
+      busForm.reset(); // Clear form
+    });
+  </script>
+</body>
+</html>

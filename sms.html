@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SMS Bus Info</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .sms-container {
+      max-width: 600px;
+      margin: 2rem auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .sms-container input, .sms-container select {
+      width: calc(100% - 20px);
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    .sms-container button {
+      background: #0077cc;
+      color: #fff;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .sms-container button:hover {
+      background: #005fa3;
+    }
+
+    .results {
+      margin-top: 2rem;
+      padding: 15px;
+      background: #f2f2f2;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="tracking.html">Bus Tracking</a>
+    <a href="booking.html">Ticket Booking</a>
+    <a href="sms.html">SMS Solution</a>
+    <a href="dashboard.html">Dashboard</a>
+  </nav>
+
+  <div class="container">
+    <h1>SMS Bus Info</h1>
+
+    <div class="sms-container">
+      <form id="smsForm">
+        <label for="option">Select Option:</label>
+        <select id="option" required>
+          <option value="">--Choose an option--</option>
+          <option value="bus">Get Bus Info by Bus Number</option>
+          <option value="route">Get Bus Info by Route</option>
+          <option value="next">Next Bus ETA</option>
+        </select>
+
+        <input type="text" id="inputValue" placeholder="Enter Bus Number or Route" required>
+
+        <button type="submit">Get Info</button>
+      </form>
+
+      <div class="results" id="results">
+        <!-- SMS Info will appear here -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const smsForm = document.getElementById('smsForm');
+    const resultsDiv = document.getElementById('results');
+
+    // Sample bus data
+    const buses = [
+      { number: "101", route: "City Center - Station", from: "City Center", to: "Station", eta: "5 mins" },
+      { number: "102", route: "Market - University", from: "Market", to: "University", eta: "12 mins" },
+      { number: "103", route: "Airport - Main Square", from: "Airport", to: "Main Square", eta: "20 mins" },
+      { number: "104", route: "City Center - Airport", from: "City Center", to: "Airport", eta: "15 mins" }
+    ];
+
+    smsForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const option = document.getElementById('option').value;
+      const input = document.getElementById('inputValue').value.trim().toLowerCase();
+      resultsDiv.innerHTML = ""; // clear previous results
+
+      let filtered = [];
+
+      if(option === "bus") {
+        filtered = buses.filter(bus => bus.number.toLowerCase() === input);
+      } else if(option === "route") {
+        filtered = buses.filter(bus => bus.route.toLowerCase().includes(input));
+      } else if(option === "next") {
+        filtered = buses.slice(0, 1); // Next bus example
+      }
+
+      if(filtered.length === 0) {
+        resultsDiv.innerHTML = "<p>No bus info found!</p>";
+      } else {
+        filtered.forEach(bus => {
+          resultsDiv.innerHTML += `
+            <p><strong>Bus Number:</strong> ${bus.number} <br>
+            <strong>Route:</strong> ${bus.route} <br>
+            <strong>From:</strong> ${bus.from} <br>
+            <strong>To:</strong> ${bus.to} <br>
+            <strong>ETA:</strong> ${bus.eta}</p>
+            <hr>
+          `;
+        });
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ticket Booking</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Form Styling */
+    .booking-form {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      max-width: 600px;
+      margin: 2rem auto;
+    }
+
+    .booking-form input, .booking-form select {
+      width: calc(100% - 20px);
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    .booking-form button {
+      background: #0077cc;
+      color: #fff;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .booking-form button:hover {
+      background: #005fa3;
+    }
+
+    /* Routes Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 2rem;
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    th, td {
+      padding: 12px 15px;
+      text-align: center;
+    }
+
+    th {
+      background: #0077cc;
+      color: #fff;
+    }
+
+    tr:nth-child(even) {
+      background: #f2f2f2;
+    }
+
+    tr:hover {
+      background: #e0f0ff;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="tracking.html">Bus Tracking</a>
+    <a href="booking.html">Ticket Booking</a>
+    <a href="sms.html">SMS Solution</a>
+    <a href="dashboard.html">Dashboard</a>
+  </nav>
+
+  <div class="container">
+    <h1>Ticket Booking</h1>
+
+    <!-- Booking Form -->
+    <form class="booking-form" id="bookingForm">
+      <input type="text" id="destination" placeholder="Destination" required>
+      <input type="date" id="travelDate" required>
+      <input type="number" id="passengers" placeholder="Number of Passengers" min="1" required>
+      <button type="submit">Check Available Routes</button>
+    </form>
+
+    <!-- Available Routes Table -->
+    <table id="routesTable">
+      <thead>
+        <tr>
+          <th>Bus Number</th>
+          <th>Route</th>
+          <th>From</th>
+          <th>To</th>
+          <th>Departure Time</th>
+          <th>Seats Available</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Routes will be displayed here -->
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    const bookingForm = document.getElementById('bookingForm');
+    const routesTableBody = document.querySelector('#routesTable tbody');
+
+    // Sample route data
+    const routes = [
+      { number: "101", route: "City Center - Station", from: "City Center", to: "Station", departure: "09:00 AM", seats: 40 },
+      { number: "102", route: "Market - University", from: "Market", to: "University", departure: "10:30 AM", seats: 30 },
+      { number: "103", route: "Airport - Main Square", from: "Airport", to: "Main Square", departure: "12:00 PM", seats: 50 },
+      { number: "104", route: "City Center - Airport", from: "City Center", to: "Airport", departure: "03:00 PM", seats: 20 }
+    ];
+
+    // Function to display filtered routes
+    function displayRoutes(destination, passengers) {
+      routesTableBody.innerHTML = ""; // Clear previous results
+      const filteredRoutes = routes.filter(route => 
+        route.to.toLowerCase().includes(destination.toLowerCase()) && route.seats >= passengers
+      );
+
+      if (filteredRoutes.length === 0) {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td colspan="6">No available routes found!</td>`;
+        routesTableBody.appendChild(tr);
+      } else {
+        filteredRoutes.forEach(route => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td>${route.number}</td>
+            <td>${route.route}</td>
+            <td>${route.from}</td>
+            <td>${route.to}</td>
+            <td>${route.departure}</td>
+            <td>${route.seats}</td>
+          `;
+          routesTableBody.appendChild(tr);
+        });
+      }
+    }
+
+    // Handle form submit
+    bookingForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const destination = document.getElementById('destination').value;
+      const passengers = parseInt(document.getElementById('passengers').value);
+      displayRoutes(destination, passengers);
+    });
+  </script>
+</body>
+</html>
